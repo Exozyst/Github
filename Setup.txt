@@ -1,0 +1,68 @@
+export PATH=/data/data/com.termux/files/usr/bin:${PATH}
+
+apt update && apt full-upgrade -y
+
+# 1. Behebt eventuelle Mirror-Probleme durch automatischen Server-Wechsel
+termux-change-repo <<< "1
+1"
+
+# 2. Führt ein vollständiges System-Update durch
+apt update && apt full-upgrade -y
+
+# 3. Fordert Android-Speicherrechte an (Bestätigen Sie das Pop-up auf dem Display!)
+termux-setup-storage
+
+# 4. Aktiviert das Root-Repository für Termux
+pkg install root-repo -y
+
+# 5. Installiert essentielle Netzwerk-, Root- und System-Werkzeuge
+pkg install tsu nmap openssh curl wget net-tools dnsutils iproute2 git nano -y
+
+echo -e "\n\e[1;32m[✓] Setup erfolgreich! Alle Netzwerk- und Root-Pakete installiert.\e[0m\n"
+
+
+
+
+
+
+
+
+
+
+# 1. System-Pfade für No-Root garantieren
+export PATH=/data/data/com.termux/files/usr/bin:${PATH}
+
+# 2. Paketquellen reparieren und spiegeln (Automatischer Wechsel auf funktionierende Server)
+termux-change-repo <<< "1
+1"
+
+# 3. Vollständiges System- & Paketmanager-Update
+apt update && apt full-upgrade -y
+
+# 4. Android-Speicherrechte anfordern (Bitte das Pop-up auf dem Display bestätigen!)
+termux-setup-storage
+
+# 5. ESSENTIELLE SYSTEM-WERKZEUGE (Editoren, Downloader, Git)
+pkg install nano vim git curl wget unzip tar clang make binutils -y
+
+# 6. NETZWERK-PAKETE (Scanners, SSH, Routing, DNS)
+pkg install nmap openssh dnsutils iproute2 net-tools tracepath socat ncat -y
+
+# 7. PYTHON-UMGEBUNG & ENTWICKLUNG
+pkg install python python-pip python-numpy -y
+pip install --upgrade pip setuptools wheel
+# Installiert wichtige Python-Netzwerk- und Utility-Bibliotheken
+pip install requests scapy speedtest-cli beautifulsoup4 psutil
+
+# 8. SPEICHER- & RESSOURCENMANAGEMENT (Prozess- und Dateioberfläche)
+pkg install htop iotop ncdu tree tmux progress -y
+
+# 9. Komfortable Verknüpfungen für den Schnellstart erstellen
+echo "alias ls='ls --color=auto'" >> ~/.bashrc
+echo "alias ll='ls -la'" >> ~/.bashrc
+echo "alias network-info='ip a && route -n'" >> ~/.bashrc
+echo "alias sys-usage='htop'" >> ~/.bashrc
+source ~/.bashrc
+
+echo -e "\n\e[1;32m[✓] RIESEN-SETUP ERFOLGREICH! Alle No-Root-Pakete sind einsatzbereit.\e[0m\n"
+
